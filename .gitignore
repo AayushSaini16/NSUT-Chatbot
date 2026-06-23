@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+.venv/
+
+# Models
+Qwen2.5-7B/
+Qwen3-Embedding-4B/
+bge-m3/
+
+# Generated data
+chunks.json
+crawl_results.json
+extracted_pages.json
+extracted_pdfs.json
+knowledge_base.json
+metadata.json
+
+# Vector DB
+faiss_index.bin
+*.faiss
+*.index
