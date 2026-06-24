@@ -9,6 +9,9 @@ __pycache__/
 Qwen2.5-7B/
 Qwen3-Embedding-4B/
 bge-m3/
+DeepSeek-R1-Distill-Llama-8B/
+Llama-3.1-8B-Instruct/
+Mistral-NeMo-12B-Instruct/
 
 # Generated data
 chunks.json

@@ -11,7 +11,7 @@ reranker = CrossEncoder(
     "cross-encoder/ms-marco-MiniLM-L-6-v2"
 )
 
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
+MODEL_NAME = "BAAI/bge-m3"
 
 # Load once
 model = SentenceTransformer(MODEL_NAME)
@@ -25,7 +25,7 @@ with open("metadata.json", encoding="utf-8") as f:
 
 MODEL_PATH = r"C:\Users\saini\OneDrive\Desktop\NSUT Chatbot\Qwen2.5-7B"
 
-print("Loading Qwen model...")
+print("Loading  model...")
 
 print("CUDA Available:", torch.cuda.is_available())
 
@@ -46,7 +46,7 @@ llm = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True
 )
 
-print("Qwen loaded successfully!")
+print("Model loaded successfully!")
 
 def retrieve(query, k=15):
 
@@ -94,7 +94,7 @@ def retrieve(query, k=15):
     )
 
     # Keep top 3 after reranking
-    top_candidates = candidates[:3]
+    top_candidates = candidates[:5]
 
     context = "\n\n".join(
         c["text"] for c in top_candidates
@@ -112,26 +112,32 @@ def answer_question(query):
     context, sources = retrieve(query)
 
     prompt = f"""
-You are the official NSUT assistant.
+    You are the official NSUT Question-Answering Assistant.
 
-Rules:
-1. Answer in 1-3 sentences.
-2. Be concise and direct.
-3. Use only the provided context.
-4. If information is not found, reply exactly:
-   I could not find this information in the NSUT knowledge base.
-5. Do not explain your reasoning.
-6. Do not repeat the question.
+    Answer the question using only the provided context.
 
+        Rules:
+    1. Use only the provided context.
+    2. Prioritize the most relevant information.
+    3. Give a direct, accurate, and complete answer.
+    4. Combine relevant facts from multiple context passages when necessary.
+    5. Use bullet points for lists.
+    6. Do not make assumptions or invent information.
+    7. Do not explain your reasoning.
+    8. Do not mention the context, documents, sources, or retrieval process.
+    9. Avoid repeating information.
+    10. If only part of the answer is available, provide the available information.
+    11. If the answer is not present in the context, reply exactly:
+        "I could not find this information in the NSUT knowledge base."
 
-Context:
-{context}
+    Context:
+    {context}
 
-Question:
-{query}
+    Question:
+    {query}
 
-Answer:
-"""
+    Answer:
+    """
 
     inputs = tokenizer(
         prompt,
@@ -145,7 +151,7 @@ Answer:
     with torch.inference_mode():
         outputs = llm.generate(
             **inputs,
-            max_new_tokens=100,
+            max_new_tokens=200,
             temperature=0.1,
             do_sample=False,
             pad_token_id=tokenizer.eos_token_id
@@ -161,21 +167,21 @@ Answer:
 
     return answer.strip(), sources
 
+if __name__ == "__main__":
+    while True:
 
-while True:
+        query = input("\nQuestion: ")
 
-    query = input("\nQuestion: ")
+        if query.lower() == "exit":
+            break
 
-    if query.lower() == "exit":
-        break
+        answer, sources = answer_question(query)
 
-    answer, sources = answer_question(query)
+        print("\nAnswer:")
+        print(answer)
 
-    print("\nAnswer:")
-    print(answer)
-
-    print("\nSources:")
-    for url in sources:
-        print(url)
+        print("\nSources:")
+        for url in sources:
+            print(url)
 
 

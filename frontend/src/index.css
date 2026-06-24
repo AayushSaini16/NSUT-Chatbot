@@ -1,0 +1,208 @@
+:root {
+  --nsut-maroon: #8B0000;
+  --nsut-maroon-dark: #6B0000;
+  --nsut-gray: #F5F5F5;
+  --nsut-gray-dark: #333333;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--nsut-white, #FFFFFF);
+  color: var(--nsut-gray-dark);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--nsut-gray-dark);
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 3rem;
+  }
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  h2 {
+    font-size: 1.875rem;
+  }
+}
+
+code {
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  padding: 0.5rem 1rem;
+  color: white;
+  border-radius: 0.5rem;
+  transition: background-color 200ms;
+  font-weight: 500;
+  background-color: var(--nsut-maroon);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--nsut-maroon-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 200ms;
+  font-weight: 500;
+  background-color: var(--nsut-gray);
+  color: var(--nsut-gray-dark);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #e5e5e5;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message-user {
+  color: white;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  max-width: 20rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background-color: var(--nsut-maroon);
+}
+
+@media (min-width: 1024px) {
+  .message-user {
+    max-width: 28rem;
+  }
+}
+
+.message-assistant {
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  max-width: 20rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background-color: var(--nsut-gray);
+  color: var(--nsut-gray-dark);
+}
+
+@media (min-width: 1024px) {
+  .message-assistant {
+    max-width: 28rem;
+  }
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  transition: border-color, box-shadow 200ms;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--nsut-maroon);
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+}
+
+/* Markdown content styling */
+.markdown-content {
+  @apply text-left;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  @apply mt-4 mb-2;
+}
+
+.markdown-content p {
+  @apply mb-3 leading-relaxed;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  @apply ml-6 mb-3;
+}
+
+.markdown-content li {
+  @apply mb-1;
+}
+
+.markdown-content code {
+  @apply px-2 py-1 rounded text-sm font-mono;
+  background-color: var(--nsut-gray);
+  color: var(--nsut-maroon);
+}
+
+.markdown-content pre {
+  @apply text-white p-4 rounded-lg overflow-x-auto my-3;
+  background-color: var(--nsut-gray-dark);
+}
+
+.markdown-content pre code {
+  @apply bg-transparent text-white p-0;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 pl-4 italic text-gray-600 my-3;
+  border-color: var(--nsut-maroon);
+}
+
+.markdown-content a {
+  @apply underline;
+  color: var(--nsut-maroon);
+}
+
+.markdown-content a:hover {
+  color: var(--nsut-maroon-dark);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--nsut-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full;
+  background-color: var(--nsut-maroon);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--nsut-maroon-dark);
+}
