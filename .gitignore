@@ -1,27 +1,22 @@
-# Python
-__pycache__/
-*.pyc
-
-# Virtual env
 .venv/
-
-# Models
-Qwen2.5-7B/
-Qwen3-Embedding-4B/
-bge-m3/
-DeepSeek-R1-Distill-Llama-8B/
-Llama-3.1-8B-Instruct/
-Mistral-NeMo-12B-Instruct/
-
-# Generated data
-chunks.json
-crawl_results.json
-extracted_pages.json
-extracted_pdfs.json
-knowledge_base.json
-metadata.json
-
-# Vector DB
-faiss_index.bin
-*.faiss
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.tsbuildinfo
+*.safetensors
+*.bin
 *.index
+*.faiss
+*.gguf
+backend/*.json
+data/
+models/
+Qwen*/
+bge-m3/
+*.log
+.vscode/
